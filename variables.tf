@@ -62,11 +62,19 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.storage_blobs : (
+        v.encryption_scope == null || (can(regex("^[0-9a-zA-Z]{4,63}$", v.encryption_scope)))
+      )
+    ])
+    error_message = "must be alphanumeric, and between 4 to 63 characters"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.storage_blobs : (
         v.parallelism == null || (v.parallelism >= 1)
       )
     ])
     error_message = "must be at least 1"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
