@@ -15,5 +15,15 @@ resource "azurerm_storage_blob" "storage_blobs" {
   source               = each.value.source
   source_content       = each.value.source_content
   source_uri           = each.value.source_uri
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
