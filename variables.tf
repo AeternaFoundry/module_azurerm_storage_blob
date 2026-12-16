@@ -60,7 +60,7 @@ EOT
         contains(["Append", "Block", "Page"], v.type)
       )
     ])
-    error_message = "must be one of: Append, Block, Page"
+    error_message = "must be one of: \"Append\", \"Block\", \"Page\""
   }
   validation {
     condition = alltrue([
